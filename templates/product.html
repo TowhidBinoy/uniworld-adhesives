@@ -41,7 +41,7 @@
       <div class="lg:col-span-8 space-y-4" data-aos="fade-up">
         <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#AB0716] font-bold">
           <span class="w-2 h-2 rounded-full bg-[#AB0716]"></span>
-          ISO 9001:2015 Certified Manufacturing
+          Made in Bangladesh · 64-District Delivery
         </span>
 
         <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
@@ -64,33 +64,33 @@
           {% elif type_hub %}
             {{ type_hub.intro }}
           {% else %}
-            Explore Uniworld's complete range of industrial adhesives, silicone sealants, primers, and surface cleaners manufactured in Bangladesh for bulk factory and trade supply.
+            Explore Uniworld's complete 18-grade range of industrial adhesives, silicone sealants, PVC cement, primers, and non-toxic pest traps manufactured in Bangladesh for bulk factory and trade supply across all 64 districts.
           {% endif %}
         </p>
 
         <!-- Product-Type Hub Quick Pills -->
         <div class="flex flex-wrap items-center gap-2 pt-2">
           <a href="{% url 'product' %}" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold {% if filter_type == 'all' %}bg-[#AB0716] text-white{% else %}bg-white/[0.07] text-slate-200 hover:bg-white/[0.15]{% endif %} transition">
-            All (15)
+            All (18)
           </a>
           <a href="{% url 'product_type_hub' 'adhesives' %}" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold {% if active_type == 'adhesives' %}bg-[#AB0716] text-white{% else %}bg-white/[0.07] text-slate-200 hover:bg-white/[0.15]{% endif %} transition">
-            Adhesives (6)
+            Adhesives (7)
           </a>
           <a href="{% url 'product_type_hub' 'sealants' %}" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold {% if active_type == 'sealants' %}bg-[#AB0716] text-white{% else %}bg-white/[0.07] text-slate-200 hover:bg-white/[0.15]{% endif %} transition">
-            Sealants (3)
+            Sealants &amp; PVC (4)
           </a>
           <a href="{% url 'product_type_hub' 'primers-cleaners' %}" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold {% if active_type == 'primers-cleaners' %}bg-[#AB0716] text-white{% else %}bg-white/[0.07] text-slate-200 hover:bg-white/[0.15]{% endif %} transition">
             Primers &amp; Cleaners (3)
           </a>
           <a href="{% url 'product_type_hub' 'glues-diy' %}" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold {% if active_type == 'glues-diy' %}bg-[#AB0716] text-white{% else %}bg-white/[0.07] text-slate-200 hover:bg-white/[0.15]{% endif %} transition">
-            Glues &amp; DIY (3)
+            Glues &amp; Pest Traps (5)
           </a>
         </div>
       </div>
 
       <div class="lg:col-span-4 flex lg:justify-end" data-aos="fade-left">
         <a href="{% url 'technical_specs' %}" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/[0.06] border border-white/15 hover:border-[#AB0716] text-xs font-mono text-white flex items-center justify-between gap-4 transition">
-          <span>Compare Viscosity &amp; Peel Chart</span>
+          <span>Compare Viscosity &amp; PU Strength Chart</span>
           <span class="text-[#AB0716] font-bold">→</span>
         </a>
       </div>
@@ -108,7 +108,7 @@
           href="{% url 'product' %}"
           class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition {% if filter_type == 'all' %}bg-[#0C0E12] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}"
         >
-          All Products
+          All Products (18)
         </a>
         {% for cat in all_categories %}
         <a
@@ -150,7 +150,7 @@
             />
             {% else %}
             <img
-              src="{% static 'product/images/product/01.png' %}"
+              src="{% static 'product/images/product/1.png' %}"
               alt="{{ product.name }} - Uniworld Adhesives"
               class="max-h-48 w-auto object-contain group-hover:scale-108 transition-transform duration-500"
             />
@@ -159,6 +159,12 @@
             {% if product.category %}
             <span class="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-[#0C0E12] text-white">
               {{ product.category.name }}
+            </span>
+            {% endif %}
+
+            {% if 'upcoming' in product.description|lower %}
+            <span class="absolute top-3.5 right-3.5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-amber-500 text-black font-bold">
+              Upcoming
             </span>
             {% endif %}
           </a>

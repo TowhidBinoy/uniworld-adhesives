@@ -71,7 +71,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <!-- Product Gallery Stage (5 Cols) -->
-      <div class="lg:col-span-5" data-aos="fade-right">
+      <div class="lg:col-span-5 space-y-4" data-aos="fade-right">
         <div class="rounded-3xl bg-[#141821] border border-white/15 p-8 flex items-center justify-center relative overflow-hidden">
           <div class="absolute w-52 h-52 rounded-full bg-[#AB0716]/15 blur-xl"></div>
           {% if product.feature_image %}
@@ -83,12 +83,27 @@
           />
           {% else %}
           <img
-            src="{% static 'product/images/product/01.png' %}"
+            id="main-product-img"
+            src="{% static 'product/images/product/1.png' %}"
             alt="{{ product.name }} - Uniworld Adhesives Bangladesh"
             class="relative z-10 max-h-72 w-auto object-contain float-slow"
           />
           {% endif %}
         </div>
+
+        {% if product.images.count > 1 %}
+        <div class="flex items-center justify-center gap-3">
+          {% for img in product.images.all %}
+          <button
+            type="button"
+            onclick="document.getElementById('main-product-img').src='{{ img.src }}'"
+            class="w-16 h-16 rounded-xl bg-[#141821] border border-white/20 hover:border-[#AB0716] p-2 flex items-center justify-center transition cursor-pointer"
+          >
+            <img src="{{ img.src }}" alt="{{ product.name }} view {{ forloop.counter }}" class="max-h-12 w-auto object-contain" />
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
 
       <!-- Product Summary & Pack Size Selector (7 Cols) -->
@@ -99,9 +114,15 @@
             {{ product.category.name }}
           </span>
           {% endif %}
-          <span class="font-mono text-xs px-3 py-1 rounded bg-white/10 text-slate-200">
-            ISO 9001:2015 Certified
+          {% if 'upcoming' in product.description|lower %}
+          <span class="font-mono text-xs uppercase tracking-wider px-3 py-1 rounded bg-amber-500 text-black font-bold">
+            Upcoming Product
           </span>
+          {% else %}
+          <span class="font-mono text-xs px-3 py-1 rounded bg-white/10 text-slate-200">
+            Made in Bangladesh · 64 Districts
+          </span>
+          {% endif %}
         </div>
 
         <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
@@ -165,27 +186,28 @@
           <div class="text-slate-700 text-base leading-relaxed space-y-4">
             <p>{{ product.description }}</p>
             <p>
-              Manufactured at Uniworld Adhesives' ISO 9001:2015 certified facility in Rupganj, Narayanganj, {{ product.name }} undergoes strict batch-by-batch viscosity and bonding verification to ensure consistent performance across factories and workshops in Bangladesh.
+              Manufactured at Uniworld Adhesives' ISO 9001:2015 certified facility in Rupganj, Narayanganj, {{ product.name }} undergoes consistent batch-by-batch quality verification to ensure reliable performance across factories and hardware counters across all 64 districts of Bangladesh.
             </p>
           </div>
         </div>
 
         {% if 'polyurethane-adhesive' in product.slug %}
         <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8">
-          <h3 class="font-display text-xl font-bold text-[#0C0E12] mb-4">Standard vs. Premium PU Adhesive Comparison</h3>
+          <h3 class="font-display text-xl font-bold text-[#0C0E12] mb-4">PU Adhesive Regular vs. Premium (Purple Pack)</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-sm border-collapse">
               <thead>
                 <tr class="border-b border-slate-300 font-mono text-xs uppercase text-slate-500">
                   <th class="py-3 pr-4">Parameter</th>
-                  <th class="py-3 px-4">Standard PU Adhesive</th>
-                  <th class="py-3 pl-4 text-[#AB0716]">Premium PU Adhesive</th>
+                  <th class="py-3 px-4">PU Adhesive Regular (White &amp; Brown)</th>
+                  <th class="py-3 pl-4 text-[#AB0716]">PU Adhesive Premium (Purple Pack)</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200">
-                <tr><td class="py-3 pr-4 font-semibold">24-Hour Peel Strength</td><td class="py-3 px-4 font-mono">4.1 N/mm</td><td class="py-3 pl-4 font-mono font-bold text-emerald-700">5.2 N/mm</td></tr>
-                <tr><td class="py-3 pr-4 font-semibold">Heat Resistance</td><td class="py-3 px-4">Up to 70°C</td><td class="py-3 pl-4 font-semibold">Up to 85°C (Tropical / Export)</td></tr>
-                <tr><td class="py-3 pr-4 font-semibold">Best For</td><td class="py-3 px-4">Domestic footwear, PVC &amp; PU soles</td><td class="py-3 pl-4">Export footwear, heavy-stress &amp; humid climates</td></tr>
+                <tr><td class="py-3 pr-4 font-semibold">Current Viscosity</td><td class="py-3 px-4 font-mono">±2,220 cPs (2,000 cold)</td><td class="py-3 pl-4 font-mono font-bold">±2,220 cPs (2,000 cold)</td></tr>
+                <tr><td class="py-3 pr-4 font-semibold">Bonding Strength (1 Hour)</td><td class="py-3 px-4 font-mono">10–15% lower than Premium</td><td class="py-3 pl-4 font-mono font-bold text-emerald-700">9 – 10 kgf</td></tr>
+                <tr><td class="py-3 pr-4 font-semibold">Bonding Strength (12–14 Hours)</td><td class="py-3 px-4 font-mono">10–15% lower than Premium</td><td class="py-3 pl-4 font-mono font-bold text-emerald-700">20 – 22 kgf</td></tr>
+                <tr><td class="py-3 pr-4 font-semibold">Pack Sizes &amp; Supply</td><td class="py-3 px-4">3 L, 15 L (Uniworld Branded)</td><td class="py-3 pl-4">3 L, 15 L (Uniworld &amp; Unisoft OEM)</td></tr>
               </tbody>
             </table>
           </div>
@@ -196,7 +218,7 @@
         <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8">
           <h3 class="font-display text-xl font-bold text-[#0C0E12] mb-3">Acetic vs. Neutral Cure Silicone: Which One Should You Choose?</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            <strong><a href="{% url 'single_product' 'silicone-sealant' %}" class="text-[#AB0716] hover:underline">Acetic Silicone Sealant</a></strong> cures rapidly with a vinegar-like scent and is ideal for non-porous glass, ceramic bathroom tiles, and glazed surfaces. For mirrors, galvanized steel, anodized aluminium, masonry, and natural stone, choose <strong><a href="{% url 'single_product' 'silicone-sealant-neutral' %}" class="text-[#AB0716] hover:underline">Neutral Cure Silicone Sealant</a></strong>.
+            <strong><a href="{% url 'single_product' 'silicone-sealant' %}" class="text-[#AB0716] hover:underline">Acetic Silicone Sealant (300ml)</a></strong> cures rapidly and is ideal for non-porous glass, ceramic bathroom tiles, and glazed surfaces. For mirrors, galvanized steel, anodized aluminium, masonry, and natural stone, choose <strong><a href="{% url 'single_product' 'silicone-sealant-neutral' %}" class="text-[#AB0716] hover:underline">Neutral Cure Silicone Sealant (400g tube / 720g sausage tube pack)</a></strong>.
           </p>
         </div>
         {% endif %}
@@ -265,13 +287,13 @@
         {% endif %}
       </div>
 
-      <!-- Right Sticky B2B Order & Lab Card (Popup opens on click) -->
+      <!-- Right Sticky B2B Order & Lab Card -->
       <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
         <div class="rounded-2xl bg-[#0C0E12] text-white p-7 border border-white/10 shadow-xl space-y-5">
           <span class="font-mono text-[11px] uppercase tracking-wider text-[#AB0716] font-bold">Direct Factory Supply</span>
-          <h2 class="font-display text-2xl font-bold text-white">Pack sizes &amp; bulk supply</h2>
+          <h2 class="font-display text-2xl font-bold text-white">Pack sizes &amp; 64-district delivery</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Available in <strong>{{ product.sizes|default:"3 L, 15 L, and Bulk Drums" }}</strong>. Fast dispatch from our Rupganj plant across Dhaka, Gazipur, Savar, and Chattogram.
+            Available in <strong>{{ product.sizes|default:"3 L, 15 L, and Bulk Packs" }}</strong>. Ready stock across Dhaka, Gazipur, Savar, and Chattogram—with delivery all across the 64 districts in Bangladesh.
           </p>
           <button
             type="button"
@@ -281,7 +303,7 @@
             Request Bulk Quote
           </button>
           <div class="pt-4 border-t border-white/10 text-xs font-mono text-slate-400 space-y-1.5">
-            <p>Hotline: <a href="tel:+8801898802405" class="text-white hover:text-[#AB0716]">+880 1898-802405</a></p>
+            <p>Phone &amp; WhatsApp: <a href="tel:+8801898802400" class="text-white hover:text-[#AB0716]">+880 1898-802400</a></p>
             <p>Email: <a href="mailto:info@uniworldsolutions.com" class="text-white hover:text-[#AB0716]">info@uniworldsolutions.com</a></p>
           </div>
         </div>
@@ -289,7 +311,7 @@
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-3">
           <p class="font-display font-bold text-base text-[#0C0E12]">Need Lab Substrate Testing?</p>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Send your sole, foam, or laminate sample to our Rupganj R&amp;D lab for free peel-strength testing.
+            Send your sole, foam, or laminate sample to our Rupganj R&amp;D lab for free bonding trials.
           </p>
           <a href="{% url 'rnd' %}" class="inline-block text-xs font-bold text-[#AB0716] hover:underline">Learn About R&amp;D Lab →</a>
         </div>
@@ -307,7 +329,7 @@
             {% if rel.feature_image %}
             <img src="{{ rel.feature_image.src }}" alt="{{ rel.feature_image.get_alt }}" class="max-h-28 w-auto object-contain group-hover:scale-105 transition-transform" />
             {% else %}
-            <img src="{% static 'product/images/product/01.png' %}" alt="{{ rel.name }}" class="max-h-28 w-auto object-contain" />
+            <img src="{% static 'product/images/product/1.png' %}" alt="{{ rel.name }}" class="max-h-28 w-auto object-contain" />
             {% endif %}
           </div>
           <p class="font-display font-bold text-base text-[#0C0E12] group-hover:text-[#AB0716] transition">{{ rel.name }}</p>

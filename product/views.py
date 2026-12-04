@@ -7,29 +7,31 @@ from .models import Product, Blog, Category, Industry, DownloadCategory, Downloa
 PRODUCT_TYPE_CONFIG = {
     'adhesives': {
         'name': 'Industrial Adhesives',
-        'h1': 'Industrial Adhesives (PU, SBS Spray, Graft CR & Synthetic Rubber)',
-        'meta_title': 'Industrial Adhesives: PU, SBS Spray & Graft CR | Uniworld',
-        'meta_description': 'Explore Uniworld industrial adhesives: Polyurethane (PU), Graft CR chloroprene, SBS sprayable, and synthetic rubber contact adhesives made in Bangladesh.',
-        'intro': 'High-strength solvent-based adhesives engineered for footwear sole bonding, foam and mattress lamination, woodworking, and automotive trim across Bangladesh.',
+        'h1': 'Industrial Adhesives (PU, SBS Spray, Graft CR & Neoprene)',
+        'meta_title': 'Industrial Adhesives: PU, SBS Spray & Neoprene | Uniworld',
+        'meta_description': 'Explore Uniworld industrial adhesives: Polyurethane (PU Regular & Premium), Graft CR, SBS sprayable (SB601 & SB602), and Neoprene L & H adhesives made in Bangladesh.',
+        'intro': 'High-strength solvent-based adhesives engineered for footwear sole bonding, foam and mattress lamination, woodworking, and hardware across all 64 districts of Bangladesh.',
         'slugs': [
             'sbs-sprayable-adhesive',
             'sbs-sprayable-adhesive-white-sb602',
             'synthetic-rubber-adhesive',
+            'synthetic-rubber-neoprene-adhesive-h',
             'graft-adhesive',
             'polyurethane-adhesive',
             'polyurethane-adhesive-premium',
         ],
     },
     'sealants': {
-        'name': 'Silicone & Construction Sealants',
-        'h1': 'Silicone & Construction Sealants (Acetic, Neutral & Nail Free)',
-        'meta_title': 'Silicone & Construction Sealants in Bangladesh | Uniworld',
-        'meta_description': 'Weatherproof acetic and neutral cure silicone sealants plus heavy-duty Nail Free construction adhesive in 300 ml cartridges for glazing, mirrors, and trade.',
-        'intro': 'One-component RTV silicone sealants and high-grab Nail Free construction adhesives formulated for glass facades, sanitary ware, mirrors, aluminum, and masonry.',
+        'name': 'Silicone, Construction & PVC Sealants',
+        'h1': 'Silicone, No Nail & PVC Solvent Cement (Acetic, Neutral & PVC Power)',
+        'meta_title': 'Silicone Sealants, No Nail & PVC Solvent Cement | Uniworld',
+        'meta_description': 'Weatherproof acetic and neutral cure silicone sealants (400g & 720g sausage), No Nail sealant, and upcoming PVC Power Solvent Cement across Bangladesh.',
+        'intro': 'One-component RTV silicone sealants, high-grab No Nail construction adhesive, and pressure-tight PVC solvent cement for glazing, mirrors, plumbing, and trade.',
         'slugs': [
             'silicone-sealant',
             'silicone-sealant-neutral',
             'nail-free-sealant',
+            'pvc-solvent-cement',
         ],
     },
     'primers-cleaners': {
@@ -45,15 +47,17 @@ PRODUCT_TYPE_CONFIG = {
         ],
     },
     'glues-diy': {
-        'name': 'Instant Glues, Spray Paint & DIY',
-        'h1': 'Instant Super Glue, Aerosol Spray Paint & Hardware Specialties',
-        'meta_title': 'Super Glue, Aerosol Spray Paint & Hardware Glues | Uniworld',
-        'meta_description': 'Fast-curing cyanoacrylate super glue, 400 ml aerosol spray paint, and high-tack rat glue for hardware retail, trade repairs, and DIY use across Bangladesh.',
-        'intro': 'Retail-ready instant bonding adhesives, fast-drying acrylic spray coatings, and high-tack pest-control adhesives built for hardware stores and daily maintenance.',
+        'name': 'Instant Glues, Spray Paint & Pest Traps',
+        'h1': 'Super Glue, Aerosol Spray Paint & Non-Toxic Pest Traps',
+        'meta_title': 'Super Glue, Spray Paint & Rat, Cockroach & Insect Traps | Uniworld',
+        'meta_description': 'Fast-curing cyanoacrylate super glue, 400ml aerosol spray paint, and poison-free Rat, Cockroach & Insect glue traps across all 64 districts of Bangladesh.',
+        'intro': 'Retail-ready instant bonding adhesives, fast-drying acrylic spray coatings, and non-toxic adhesive pest traps built for hardware stores and daily maintenance.',
         'slugs': [
             'cyanoacrylate-super-glue',
             'aerosol-spray-paint',
             'rat-glue',
+            'cockroach-trap',
+            'insect-trap',
         ],
     },
 }
@@ -94,7 +98,7 @@ def index(request):
         'recent_posts': recent_posts,
         'show_blog_section': recent_posts.count() >= 3,
         'meta_title': 'Adhesive & Sealant Manufacturer in Bangladesh | Uniworld',
-        'meta_description': 'ISO 9001:2015 certified maker of industrial adhesives, sealants, primers and cleaners for footwear, furniture and hardware. Made in Bangladesh. Get a quote.',
+        'meta_description': 'ISO 9001:2015 certified maker of industrial adhesives, sealants, primers and cleaners for footwear, furniture and hardware. Made in Bangladesh. Delivery across 64 districts.',
     }
     return render(request, 'index.html', context)
 
@@ -111,7 +115,7 @@ def product_list(request):
         'all_categories': all_categories,
         'all_industries': all_industries,
         'meta_title': 'Industrial Adhesives, Sealants & Primers | Uniworld',
-        'meta_description': 'Browse 15 Uniworld products: SBS, PU, synthetic rubber and graft adhesives, silicone sealants, primers, super glue and cleaners. Bulk supply across Bangladesh.',
+        'meta_description': 'Browse 18 Uniworld products: SBS, PU, Neoprene L & H, Graft CR adhesives, silicone sealants, PVC cement, primers and pest traps. Delivery across 64 districts.',
     }
     return render(request, 'product.html', context)
 
@@ -143,18 +147,18 @@ def product_type_hub(request, type_slug):
 
 
 def technical_specs(request):
-    """Dedicated Engineering & Technical Specifications Comparison Page (Reference Design)."""
+    """Dedicated Engineering & Technical Specifications Comparison Page."""
     products = Product.objects.all().select_related('category', 'industry').prefetch_related('images')
     context = {
         'products': products,
         'meta_title': 'Adhesive Technical Specifications & Grade Chart | Uniworld',
-        'meta_description': 'Compare viscosity, open time, cure time, peel strength and substrates across Uniworld SBS, Polyurethane (PU), Graft CR and Synthetic Rubber adhesives.',
+        'meta_description': 'Compare viscosity, open time, PU bonding strength and substrates across Uniworld SBS, Polyurethane (PU), Graft CR and Neoprene L & H adhesives.',
     }
     return render(request, 'technical_specs.html', context)
 
 
 def product_detail(request, slug):
-    """Product detail page - clean canonical URL, breadcrumb handled via sessionStorage."""
+    """Product detail page - clean canonical URL."""
     if 'from' in request.GET:
         return redirect('single_product', slug=slug, permanent=True)
 
@@ -212,7 +216,7 @@ def industries_hub(request):
     context = {
         'industries': industries,
         'meta_title': 'Industries We Serve: Footwear, Furniture & Hardware | Uniworld',
-        'meta_description': 'Industrial bonding and sealing solutions tailored for footwear manufacturing, furniture & foam lamination, construction, automotive and hardware retail in Bangladesh.',
+        'meta_description': 'Industrial bonding and sealing solutions tailored for footwear manufacturing, furniture & foam lamination, construction, automotive and hardware retail across 64 districts.',
     }
     return render(request, 'industries.html', context)
 
@@ -282,7 +286,7 @@ def contact(request):
     """Contact page."""
     context = {
         'meta_title': 'Contact Uniworld Adhesives | Request a Quote',
-        'meta_description': 'Request a quote or technical advice. Head office: Family World Tower, Asad Gate, Dhaka 1207. Factory: Rupganj, Narayanganj. Call +880 1898-802405.',
+        'meta_description': 'Request a quote or technical advice. Head office: Family World Tower, Asad Gate, Dhaka 1207. Factory: Rupganj, Narayanganj. Call or WhatsApp +880 1898-802400.',
     }
     return render(request, 'contact.html', context)
 
@@ -300,7 +304,7 @@ def rnd(request):
     """Research & Development and Quality Control page."""
     context = {
         'meta_title': 'Adhesive R&D and Quality Testing | Uniworld',
-        'meta_description': 'How Uniworld develops and tests adhesives: formulation and material analysis, peel, shear and tack tests, heat and chemical resistance, and substrate trials.',
+        'meta_description': 'How Uniworld develops and tests adhesives: formulation and material analysis, bond strength, viscosity checks, heat and chemical resistance, and substrate trials.',
     }
     return render(request, 'r&d.html', context)
 
@@ -309,7 +313,7 @@ def faq_page(request):
     """B2B Ordering, MOQ, Delivery & Technical Support FAQ page."""
     context = {
         'meta_title': 'Frequently Asked Questions: Ordering, MOQ & Delivery | Uniworld',
-        'meta_description': 'Answers to common B2B questions about minimum order quantities (MOQ), bulk packaging, nationwide delivery in Bangladesh, and custom adhesive formulation.',
+        'meta_description': 'Answers to common B2B questions about minimum order quantities (MOQ), bulk packaging, 64-district delivery in Bangladesh, and custom adhesive formulation.',
     }
     return render(request, 'faq.html', context)
 
