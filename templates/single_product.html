@@ -84,7 +84,7 @@
           {% else %}
           <img
             id="main-product-img"
-            src="{% static 'product/images/product/1.png' %}"
+            src="{% static 'product/images/product/1.webp' %}"
             alt="{{ product.name }} - Uniworld Adhesives Bangladesh"
             class="relative z-10 max-h-72 w-auto object-contain float-slow"
           />
@@ -329,7 +329,7 @@
             {% if rel.feature_image %}
             <img src="{{ rel.feature_image.src }}" alt="{{ rel.feature_image.get_alt }}" class="max-h-28 w-auto object-contain group-hover:scale-105 transition-transform" />
             {% else %}
-            <img src="{% static 'product/images/product/1.png' %}" alt="{{ rel.name }}" class="max-h-28 w-auto object-contain" />
+            <img src="{% static 'product/images/product/1.webp' %}" alt="{{ rel.name }}" class="max-h-28 w-auto object-contain" />
             {% endif %}
           </div>
           <p class="font-display font-bold text-base text-[#0C0E12] group-hover:text-[#AB0716] transition">{{ rel.name }}</p>

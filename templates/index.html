@@ -239,7 +239,7 @@
               <div class="orbit-ring-dashed absolute w-44 sm:w-52 h-44 sm:h-52 rounded-full border border-dashed border-white/20"></div>
               <img
                 id="hero-stage-img"
-                src="{% static 'product/images/product/1.png' %}"
+                src="{% static 'product/images/product/1.webp' %}"
                 alt="Uniworld SBS Sprayable Yellow SB601"
                 class="relative z-10 h-48 sm:h-56 w-auto object-contain float-slow drop-shadow-[0_22px_32px_rgba(0,0,0,0.9)]"
               />
@@ -583,7 +583,7 @@
                 {% if product.feature_image %}
                 <img src="{{ product.feature_image.src }}" alt="{{ product.feature_image.get_alt }}" class="max-h-44 w-auto object-contain group-hover:scale-108 transition-transform duration-500" />
                 {% else %}
-                <img src="{% static 'product/images/product/1.png' %}" alt="{{ product.name }}" class="max-h-44 w-auto object-contain group-hover:scale-108 transition-transform duration-500" />
+                <img src="{% static 'product/images/product/1.webp' %}" alt="{{ product.name }}" class="max-h-44 w-auto object-contain group-hover:scale-108 transition-transform duration-500" />
                 {% endif %}
                 {% if product.category %}
                 <span class="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-white/10 text-slate-200">
@@ -1060,7 +1060,7 @@
         desc: 'Fast-tack styrene-butadiene-styrene spray formula for PU foam, mattress lamination, and upholstery lines.',
         visc: '80–120 cPs',
         pack: '3 L · 15 L',
-        img: "{% static 'product/images/product/1.png' %}",
+        img: "{% static 'product/images/product/1.webp' %}",
         url: "{% url 'single_product' 'sbs-sprayable-adhesive' %}"
       },
       {
@@ -1069,7 +1069,7 @@
         desc: '9–10 kgf after 1 hour and 20–22 kgf after 12–14 hours. Available in Uniworld branded & Unisoft OEM.',
         visc: '±2,220 cPs',
         pack: '3 L · 15 L',
-        img: "{% static 'product/images/product/6.png' %}",
+        img: "{% static 'product/images/product/6.webp' %}",
         url: "{% url 'single_product' 'polyurethane-adhesive-premium' %}"
       },
       {
@@ -1078,7 +1078,7 @@
         desc: 'Grafted chloroprene formulation at 3,700± cPs viscosity and 23% solids for world-class EVA and rubber bonding.',
         visc: '3,700± cPs',
         pack: '3 L · 15 L',
-        img: "{% static 'product/images/product/7.png' %}",
+        img: "{% static 'product/images/product/7.webp' %}",
         url: "{% url 'single_product' 'graft-adhesive' %}"
       },
       {
@@ -1087,7 +1087,7 @@
         desc: 'Neoprene L (3,000–3,200 cPs) targeted for shoes; Neoprene H (3,600–3,800 cPs) targeted for furniture & hardware.',
         visc: 'L & H Grades',
         pack: '100ml–15L',
-        img: "{% static 'product/images/product/2.png' %}",
+        img: "{% static 'product/images/product/2.webp' %}",
         url: "{% url 'single_product' 'synthetic-rubber-adhesive' %}"
       }
     ];
