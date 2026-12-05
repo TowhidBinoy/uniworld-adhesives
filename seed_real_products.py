@@ -455,20 +455,19 @@ products_data = [
         "name": "PVC Solvent Cement (PVC Power)",
         "slug": "pvc-solvent-cement",
         "meta_title": "PVC Solvent Cement (PVC Power 200ml & 500ml) — Upcoming | Uniworld",
-        "meta_description": "Upcoming Product: Uniworld PVC Power Solvent Cement in 200ml and 500ml tins for high-strength pressure-tight uPVC and PVC pipe jointing.",
+        "meta_description": "Uniworld PVC Power Solvent Cement in 200ml and 500ml tins for high-strength pressure-tight uPVC and PVC pipe jointing.",
         "h1_title": "PVC Solvent Cement (PVC Power) — Upcoming Product",
         "category": cat_hardware,
         "industry": ind_hardware,
         "is_featured": True,
         "img": "product/images/product/PVC-Power-500ml-render.webp",
         "gallery": [],
-        "sizes": "200 ml Tin (Upcoming)\n500 ml Tin (Upcoming)",
+        "sizes": "200 ml Tin\n500 ml Tin",
         "description": "UPCOMING PRODUCT — Uniworld PVC Power Solvent Cement is a heavy-duty fast-setting PVC welding cement engineered for pressure-tight, leak-proof bonding of uPVC and PVC water supply, drainage, and electrical conduit pipes.",
         "applications": "uPVC water supply pipes, sanitary and drainage fittings, agricultural irrigation piping, and electrical PVC conduits.",
         "features": "Upcoming Product — Launching in 200ml and 500ml brush-top tins\nFuses PVC pipe and fitting walls into a single leak-proof joint\nHigh-strength, world-class quality for high-pressure plumbing lines\nFast handling strength in tropical temperatures",
         "how_to_apply": "Cut pipe ends square, deburr edges, and wipe clean and dry.\nApply an even coat of PVC Power Solvent Cement inside the fitting socket and onto the pipe end.\nImmediately push pipe into fitting with a quarter-turn twist and hold for 15–30 seconds.",
         "tech_specs": {
-            "Availability Status": "Upcoming Product",
             "Product Line": "PVC Power Solvent Cement",
             "Chemistry Base": "Solvent-Based PVC Resin",
             "Bonding Performance": "High strength, world-class quality",
@@ -476,7 +475,7 @@ products_data = [
             "Shelf Life": "18 Months"
         },
         "faqs": [
-            {"question": "When will Uniworld PVC Solvent Cement be available and in what sizes?", "answer": "PVC Solvent Cement (PVC Power) is an upcoming Uniworld product launching in 200 ml and 500 ml packs. Contact our sales desk to register for early samples and distributor booking."}
+            {"question": "When will Uniworld PVC Solvent Cement be available and in what sizes?", "answer": "PVC Solvent Cement (PVC Power) is available in 200 ml and 500 ml packs. Contact our sales desk for bulk orders and distributor inquiries."}
         ]
     },
     {
