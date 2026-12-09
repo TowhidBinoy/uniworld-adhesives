@@ -23,7 +23,7 @@ cat_footwear = Category.objects.create(
     content="<p>Uniworld manufactures complete sole-to-upper bonding systems engineered for Bangladesh's export and domestic footwear factories. From EVA and PU/PVC surface primers to heat-activated Polyurethane (PU) and Grafted Chloroprene (Graft CR) adhesives, every grade is tested for flex-crack resistance and tropical heat stability.</p>",
     buying_guide="<p><strong>How to choose:</strong> Use <strong>PU Adhesive</strong> (Regular or Premium) for PVC, PU, and synthetic leather uppers. For molded EVA or Phylon soles, treat with <strong>EVA Primer</strong> first and bond using <strong>Graft CR Adhesive</strong> or <strong>Neoprene L</strong>.</p>",
     faqs=[
-        {"question": "Which adhesive works best for EVA shoe soles?", "answer": "Clean the sole with Synthetic Cleaner, apply one thin coat of Uniworld EVA Primer, let dry for 3–5 minutes, and bond with Graft CR Adhesive or Premium PU Adhesive."},
+        {"question": "Which adhesive works best for EVA shoe soles?", "answer": "Clean the sole with Synthetic Cleaner, apply one thin coat of Uniworld EVA Primer, let dry for 3–5 minutes, and bond with Graft CR Adhesive or PU Adhesive Premium."},
         {"question": "What is the difference between Neoprene L and Neoprene H?", "answer": "Neoprene L (Low Viscosity, 3,000–3,200 cPs) is formulated specifically for footwear and shoe assembly, while Neoprene H (High Viscosity, 3,600–3,800 cPs) is engineered for furniture, woodworking, and hardware lamination."}
     ]
 )
@@ -48,7 +48,7 @@ cat_hardware = Category.objects.create(
     meta_title="Silicone Sealants, PVC Cement, Glue & Pest Traps | Uniworld",
     meta_description="Acetic and neutral silicone sealants, no nail sealant, PVC solvent cement, super glue, spray paint, and rat, cockroach & insect traps across all 64 districts.",
     h1_title="Hardware Sealants, Glues, Paints & Pest Traps",
-    content="<p>Complete trade, glazing, plumbing, construction, and retail hardware range manufactured in Bangladesh. Includes Acetic and Neutral Cure silicone sealants (cartridge &amp; sausage pack), heavy-duty No Nail sealant, upcoming PVC Solvent Cement, instant super glue, aerosol spray paint, and non-toxic Rat, Cockroach, and Insect glue traps.</p>",
+    content="<p>Complete trade, glazing, plumbing, construction, and retail hardware range manufactured in Bangladesh. Includes Acetic and Neutral Cure silicone sealants (cartridge &amp; sausage pack), heavy-duty No Nail sealant, PVC Solvent Cement, instant super glue, aerosol spray paint, and non-toxic Rat, Cockroach, and Insect glue traps.</p>",
     buying_guide="<p><strong>How to choose:</strong> Use <strong>Acetic Silicone</strong> for glass and bathroom tiles, and <strong>Neutral Silicone</strong> (400g tube or 720g sausage pack) for mirrors, coated aluminium, and stone. Use <strong>No Nail Sealant</strong> for mounting skirting and panels without drilling.</p>",
     faqs=[
         {"question": "Can I use Acetic Silicone Sealant on mirrors?", "answer": "No. Acetic silicone releases acetic acid during curing which can corrode mirror silvering. Always use Uniworld Neutral Cure Silicone Sealant for mirrors and metals."},
@@ -153,15 +153,15 @@ products_data = [
             "Shelf Life": "12 Months"
         },
         "faqs": [
-            {"question": "How does Regular PU compare to PU Adhesive Premium (Purple Pack)?", "answer": "Both share the same ±2,220 cPs viscosity (2,000 cPs cold weather adjustment), while Regular PU delivers 10–15% lower bonding numbers suited for standard domestic footwear."}
+            {"question": "How does Regular PU compare to PU Adhesive Premium?", "answer": "Both share the same ±2,220 cPs viscosity (2,000 cPs cold weather adjustment), while Regular PU delivers 10–15% lower bonding numbers suited for standard domestic footwear."}
         ]
     },
     {
-        "name": "PU Adhesive Premium (Purple Pack)",
+        "name": "PU Adhesive Premium",
         "slug": "polyurethane-adhesive-premium",
-        "meta_title": "PU Adhesive Premium (Purple Pack) | Uniworld & Unisoft OEM",
-        "meta_description": "Uniworld PU Adhesive Premium (Purple Pack): ±2,220 cPs viscosity, 9–10 kgf after 1 hour and 20–22 kgf after 12–14 hours. Available in 3L and 15L.",
-        "h1_title": "PU Adhesive Premium (Purple Pack)",
+        "meta_title": "PU Adhesive Premium | Uniworld & Unisoft OEM",
+        "meta_description": "Uniworld PU Adhesive Premium: ±2,220 cPs viscosity, 9–10 kgf after 1 hour and 20–22 kgf after 12–14 hours. Available in 3L and 15L.",
+        "h1_title": "PU Adhesive Premium",
         "category": cat_footwear,
         "industry": ind_footwear,
         "is_featured": True,
@@ -171,12 +171,12 @@ products_data = [
             "product/images/product/PU-RENDER-2.webp"
         ],
         "sizes": "3 L Tin\n15 L Pail",
-        "description": "Uniworld PU Adhesive Premium (Purple Pack) is our flagship high-performance polyurethane formulation delivering 9–10 kgf bonding strength within 1 hour and 20–22 kgf after 12–14 hours. Available in Uniworld branded packs as well as Unisoft OEM supply.",
+        "description": "Uniworld PU Adhesive Premium is our flagship high-performance polyurethane formulation delivering 9–10 kgf bonding strength within 1 hour and 20–22 kgf after 12–14 hours. Available in Uniworld branded packs as well as Unisoft OEM supply.",
         "applications": "Export leather and synthetic footwear, sports shoes, Phylon/EVA/PU outsoles, and high-humidity vinyl bonding.",
         "features": "9–10 kgf bonding strength after 1 hour; 20–22 kgf after 12–14 hours\nCalibrated ±2,220 cPs viscosity (2,000 cPs colder weather adjustment)\nAvailable in Uniworld retail/factory packs and Unisoft OEM\nNon-yellowing transparent bond line with superior heat resistance",
         "how_to_apply": "Degrease soles with Synthetic Cleaner and prime with EVA Primer or PU/PVC Primer.\nBrush an even layer onto both surfaces and allow 12–18 minutes drying.\nReactivate in a heat tunnel at 65°C–75°C and press immediately under 3–4 bar pressure.",
         "tech_specs": {
-            "Packaging & Supply": "Purple Pack (Uniworld Branded & Unisoft OEM)",
+            "Supply": "Uniworld Branded & Unisoft OEM",
             "Chemistry Base": "High-Performance Polyurethane (PU)",
             "Current Viscosity": "±2,220 cPs",
             "Colder Weather Viscosity": "2,000 cPs",
@@ -199,10 +199,8 @@ products_data = [
         "category": cat_footwear,
         "industry": ind_footwear,
         "is_featured": True,
-        "img": "product/images/product/7.webp",
-        "gallery": [
-            "product/images/product/Graft-3-Liter-og.webp"
-        ],
+        "img": "product/images/product/graft-3-liter-og-2.webp",
+        "gallery": [],
         "sizes": "3 L Tin\n15 L Pail",
         "description": "Uniworld Graft CR Adhesive is a methyl-methacrylate grafted polychloroprene adhesive formulated at 3,700± cPs viscosity and 23% solids to deliver high-strength, world-class bonding on EVA, TPR, vulcanized rubber, and leather.",
         "applications": "EVA and Phylon midsoles, TPR outsoles, natural and synthetic rubber, canvas, leather uppers, and PVC trim.",
@@ -454,18 +452,18 @@ products_data = [
     {
         "name": "PVC Solvent Cement (PVC Power)",
         "slug": "pvc-solvent-cement",
-        "meta_title": "PVC Solvent Cement (PVC Power 200ml & 500ml) — Upcoming | Uniworld",
+        "meta_title": "PVC Solvent Cement (PVC Power 200ml & 500ml) | Uniworld",
         "meta_description": "Uniworld PVC Power Solvent Cement in 200ml and 500ml tins for high-strength pressure-tight uPVC and PVC pipe jointing.",
-        "h1_title": "PVC Solvent Cement (PVC Power) — Upcoming Product",
+        "h1_title": "PVC Solvent Cement (PVC Power)",
         "category": cat_hardware,
         "industry": ind_hardware,
         "is_featured": True,
         "img": "product/images/product/PVC-Power-500ml-render.webp",
         "gallery": [],
         "sizes": "200 ml Tin\n500 ml Tin",
-        "description": "UPCOMING PRODUCT — Uniworld PVC Power Solvent Cement is a heavy-duty fast-setting PVC welding cement engineered for pressure-tight, leak-proof bonding of uPVC and PVC water supply, drainage, and electrical conduit pipes.",
+        "description": "Uniworld PVC Power Solvent Cement is a heavy-duty fast-setting PVC welding cement engineered for pressure-tight, leak-proof bonding of uPVC and PVC water supply, drainage, and electrical conduit pipes.",
         "applications": "uPVC water supply pipes, sanitary and drainage fittings, agricultural irrigation piping, and electrical PVC conduits.",
-        "features": "Upcoming Product — Launching in 200ml and 500ml brush-top tins\nFuses PVC pipe and fitting walls into a single leak-proof joint\nHigh-strength, world-class quality for high-pressure plumbing lines\nFast handling strength in tropical temperatures",
+        "features": "Available in 200ml and 500ml brush-top tins\nFuses PVC pipe and fitting walls into a single leak-proof joint\nHigh-strength, world-class quality for high-pressure plumbing lines\nFast handling strength in tropical temperatures",
         "how_to_apply": "Cut pipe ends square, deburr edges, and wipe clean and dry.\nApply an even coat of PVC Power Solvent Cement inside the fitting socket and onto the pipe end.\nImmediately push pipe into fitting with a quarter-turn twist and hold for 15–30 seconds.",
         "tech_specs": {
             "Product Line": "PVC Power Solvent Cement",
@@ -475,7 +473,7 @@ products_data = [
             "Shelf Life": "18 Months"
         },
         "faqs": [
-            {"question": "When will Uniworld PVC Solvent Cement be available and in what sizes?", "answer": "PVC Solvent Cement (PVC Power) is available in 200 ml and 500 ml packs. Contact our sales desk for bulk orders and distributor inquiries."}
+            {"question": "What pack sizes are available for Uniworld PVC Solvent Cement?", "answer": "PVC Solvent Cement (PVC Power) is available in 200 ml and 500 ml brush-top tins. Contact our sales desk for bulk orders and distributor inquiries."}
         ]
     },
     {
@@ -630,9 +628,9 @@ Contact.objects.create(
     factory_address="Dhaka-Sylhet Highway,\nMahona, Rupganj,\nNarayanganj",
     head_office_address="Family World Tower,\n2/6 Sir Syed Road,\nAsad Gate, Dhaka 1207",
     phone="+880 1898-802400",
-    phone_2="+880 1711-563790",
-    phone_3="+880 1757-692826",
-    email="info@uniworldsolutions.com",
+    phone_2="+880 1898-802405",
+    phone_3="+880 1712-755911",
+    email="uniworldsolutionsbd@gmail.com",
     working_hours="Saturday – Thursday, 9:00 AM – 6:00 PM",
     facebook_url="https://www.facebook.com/uniworldadhesive",
     is_active=True

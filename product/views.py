@@ -10,7 +10,7 @@ PRODUCT_TYPE_CONFIG = {
         'h1': 'Industrial Adhesives (PU, SBS Spray, Graft CR & Neoprene)',
         'meta_title': 'Industrial Adhesives: PU, SBS Spray & Neoprene | Uniworld',
         'meta_description': 'Explore Uniworld industrial adhesives: Polyurethane (PU Regular & Premium), Graft CR, SBS sprayable (SB601 & SB602), and Neoprene L & H adhesives made in Bangladesh.',
-        'intro': 'High-strength solvent-based adhesives engineered for footwear sole bonding, foam and mattress lamination, woodworking, and hardware across all 64 districts of Bangladesh.',
+        'intro': 'High-strength solvent-based adhesives engineered for footwear sole bonding, foam and mattress lamination, woodworking, and hardware across all 64 districts of Bangladesh—with upcoming Hotmelt Adhesives currently in development.',
         'slugs': [
             'sbs-sprayable-adhesive',
             'sbs-sprayable-adhesive-white-sb602',
@@ -25,7 +25,7 @@ PRODUCT_TYPE_CONFIG = {
         'name': 'Silicone, Construction & PVC Sealants',
         'h1': 'Silicone, No Nail & PVC Solvent Cement (Acetic, Neutral & PVC Power)',
         'meta_title': 'Silicone Sealants, No Nail & PVC Solvent Cement | Uniworld',
-        'meta_description': 'Weatherproof acetic and neutral cure silicone sealants (400g & 720g sausage), No Nail sealant, and upcoming PVC Power Solvent Cement across Bangladesh.',
+        'meta_description': 'Weatherproof acetic and neutral cure silicone sealants (400g & 720g sausage), No Nail sealant, and PVC Power Solvent Cement across Bangladesh.',
         'intro': 'One-component RTV silicone sealants, high-grab No Nail construction adhesive, and pressure-tight PVC solvent cement for glazing, mirrors, plumbing, and trade.',
         'slugs': [
             'silicone-sealant',
@@ -115,7 +115,7 @@ def product_list(request):
         'all_categories': all_categories,
         'all_industries': all_industries,
         'meta_title': 'Industrial Adhesives, Sealants & Primers | Uniworld',
-        'meta_description': 'Browse 18 Uniworld products: SBS, PU, Neoprene L & H, Graft CR adhesives, silicone sealants, PVC cement, primers and pest traps. Delivery across 64 districts.',
+        'meta_description': 'Browse 19 Uniworld products: SBS, PU, Neoprene L & H, Graft CR adhesives, silicone sealants, PVC cement, primers and pest traps. Upcoming: Hotmelt Adhesives.',
     }
     return render(request, 'product.html', context)
 

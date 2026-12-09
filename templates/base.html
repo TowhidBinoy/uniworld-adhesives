@@ -55,21 +55,33 @@
   </script>
 
   <style>
-    html {
+    html, body {
       max-width: 100%;
       overflow-x: clip;
     }
 
     body {
-      max-width: 100%;
       font-family: "Plus Jakarta Sans", sans-serif;
       color: #0C0E12;
       background-color: #FFFFFF;
       -webkit-font-smoothing: antialiased;
     }
 
-    section {
+    main, section {
       max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* Fix mobile horizontal overflow caused by AOS fade-left / fade-right before scroll */
+    @media (max-width: 1023px) {
+      [data-aos="fade-left"],
+      [data-aos="fade-right"] {
+        transform: translate3d(0, 24px, 0) !important;
+      }
+      [data-aos="fade-left"].aos-animate,
+      [data-aos="fade-right"].aos-animate {
+        transform: translate3d(0, 0, 0) !important;
+      }
     }
 
     h1, h2, h3, .font-display {
