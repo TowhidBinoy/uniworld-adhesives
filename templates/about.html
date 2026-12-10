@@ -167,12 +167,12 @@
         <div class="rounded-3xl bg-[#0C0E12] text-white p-5 sm:p-6 shadow-2xl border border-white/10 space-y-5">
           <div class="relative rounded-2xl overflow-hidden">
             <img
-              src="{% static 'product/images/about/about1.png' %}"
-              alt="Uniworld Adhesives manufacturing plant and application testing"
+              src="{% static 'product/images/about/adhesive-pouring.webp' %}"
+              alt="Uniworld industrial adhesive formulation and batch quality"
               class="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
             />
             <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-[#0C0E12]/90 backdrop-blur-md border border-white/15 px-3.5 py-2.5 rounded-xl">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-rose-400 font-bold">RUPGANJ FACILITY</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-rose-400 font-bold">PRECISION FORMULATION</span>
               <span class="font-mono text-[10px] text-emerald-400 font-semibold">● ISO 9001:2015</span>
             </div>
           </div>
@@ -181,7 +181,7 @@
             <div class="rounded-xl overflow-hidden border border-white/10 h-32">
               <img
                 src="{% static 'product/images/about/about2.png' %}"
-                alt="Uniworld R&D and Quality Control Team"
+                alt="Uniworld R&D and Quality Control Application"
                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
               />
             </div>
@@ -489,33 +489,54 @@
   </div>
 </section>
 
-<!-- 6. INFRASTRUCTURE & CAPABILITY SECTION -->
+<!-- 6. INFRASTRUCTURE & CAPABILITY SECTION (WITH RUPGANJ SILICONE PRODUCTION FACILITY PHOTO) -->
 <section class="py-16 sm:py-24 bg-white">
   <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-    <div class="relative rounded-3xl overflow-hidden bg-[#0C0E12] text-white p-8 sm:p-12 lg:p-16 shadow-2xl border border-white/10" data-aos="fade-up">
+    <div class="relative rounded-3xl overflow-hidden bg-[#0C0E12] text-white p-6 sm:p-10 lg:p-14 shadow-2xl border border-white/10" data-aos="fade-up">
       <img
         src="{% static 'product/images/about/bg2.png' %}"
         alt=""
         aria-hidden="true"
         class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity pointer-events-none"
       />
-      <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-        <span class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-[#AB0716] font-bold">
-          Plant &amp; Dhaka Headquarters
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
-          Infrastructure &amp; Capability
-        </h2>
-        <p class="text-base sm:text-xl text-slate-200 font-light leading-relaxed">
-          Our factory in Rupganj is equipped with high-shear mixers, <strong class="text-white font-semibold">automatic batch processors</strong>, and <strong class="text-white font-semibold">modern QC labs</strong> for consistency and precision. We maintain ISO-aligned protocols, batch traceability, and strict safety compliance—delivering across Dhaka, Gazipur, Savar, Chattogram, and all 64 districts in Bangladesh.
-        </p>
-        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="{% url 'rnd' %}" class="btn-primary-glow w-full sm:w-auto px-7 py-3.5 text-sm font-semibold">
-            Inspect R&amp;D &amp; QC Lab →
-          </a>
-          <a href="{% url 'contact' %}" class="w-full sm:w-auto px-6 py-3.5 rounded-lg border border-white/20 hover:border-white text-sm font-semibold text-white transition">
-            Visit Head Office or Plant
-          </a>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left Text Content (6 Cols) -->
+        <div class="lg:col-span-6 space-y-5 text-left">
+          <span class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-[#AB0716] font-bold">
+            Plant &amp; Dhaka Headquarters
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+            Infrastructure &amp; Capability
+          </h2>
+          <p class="text-sm sm:text-base lg:text-lg text-slate-300 font-light leading-relaxed">
+            Our factory in Rupganj is equipped with dedicated silicone production lines, high-shear mixers, <strong class="text-white font-semibold">automatic batch processors</strong>, and <strong class="text-white font-semibold">modern QC labs</strong> for consistency and precision. We maintain ISO-aligned protocols, batch traceability, and strict safety compliance—delivering across Dhaka, Gazipur, Savar, Chattogram, and all 64 districts in Bangladesh.
+          </p>
+          <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a href="{% url 'rnd' %}" class="btn-primary-glow px-7 py-3.5 text-sm font-semibold text-center">
+              Inspect R&amp;D &amp; QC Lab →
+            </a>
+            <a href="{% url 'contact' %}" class="px-6 py-3.5 rounded-lg border border-white/20 hover:border-white text-sm font-semibold text-white text-center transition">
+              Visit Head Office or Plant
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Real Silicone Production Facility Showcase (6 Cols) -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black/40 shadow-[0_20px_50px_rgba(0,0,0,0.6)] group">
+            <img
+              src="{% static 'product/images/about/silicone-facility.webp' %}"
+              alt="Uniworld Adhesives Rupganj Silicone Production Facility"
+              class="w-full h-64 sm:h-80 lg:h-[340px] object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0C0E12]/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-[#0C0E12]/90 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-xl">
+              <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white font-bold">
+                RUPGANJ SILICONE PRODUCTION FACILITY
+              </span>
+              <span class="font-mono text-[10px] text-emerald-400 font-semibold shrink-0">● LIVE PLANT</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
