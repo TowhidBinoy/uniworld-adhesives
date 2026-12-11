@@ -1012,14 +1012,22 @@
         <form id="home-query-form" class="space-y-4 sm:space-y-5">
           {% csrf_token %}
           <div>
-            <input type="text" name="full_name" required placeholder="Enter Your Name / Company Name *" class="w-full px-4 py-3.5 rounded-lg bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-[#AB0716] text-sm transition" />
+            <label for="home-full-name" class="block font-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5">Your Name / Company Name *</label>
+            <input type="text" id="home-full-name" name="full_name" required class="w-full px-4 py-3.5 rounded-lg bg-white/[0.06] border border-white/15 text-white focus:outline-none focus:border-[#AB0716] text-sm transition" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            <input type="email" name="email" required placeholder="Email Address *" class="w-full px-4 py-3.5 rounded-lg bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-[#AB0716] text-sm transition" />
-            <input type="tel" name="phone" required placeholder="Phone / WhatsApp Number *" class="w-full px-4 py-3.5 rounded-lg bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-[#AB0716] text-sm transition" />
+            <div>
+              <label for="home-email" class="block font-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5">Email Address *</label>
+              <input type="email" id="home-email" name="email" required class="w-full px-4 py-3.5 rounded-lg bg-white/[0.06] border border-white/15 text-white focus:outline-none focus:border-[#AB0716] text-sm transition" />
+            </div>
+            <div>
+              <label for="home-phone" class="block font-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5">Phone / WhatsApp Number *</label>
+              <input type="tel" id="home-phone" name="phone" required class="w-full px-4 py-3.5 rounded-lg bg-white/[0.06] border border-white/15 text-white focus:outline-none focus:border-[#AB0716] text-sm transition" />
+            </div>
           </div>
           <div>
-            <textarea name="message" rows="4" required placeholder="Tell us about your application, substrates, or required quantity *" class="w-full px-4 py-3.5 rounded-lg bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-[#AB0716] text-sm resize-none transition"></textarea>
+            <label for="home-message" class="block font-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5">Application, Substrates &amp; Required Quantity *</label>
+            <textarea id="home-message" name="message" rows="4" required class="w-full px-4 py-3.5 rounded-lg bg-white/[0.06] border border-white/15 text-white focus:outline-none focus:border-[#AB0716] text-sm resize-none transition"></textarea>
           </div>
           <button type="submit" id="home-query-btn" class="btn-primary-glow w-full py-4 text-sm sm:text-base font-semibold cursor-pointer">
             Send Message

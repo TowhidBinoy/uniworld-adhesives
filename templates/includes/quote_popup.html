@@ -66,7 +66,6 @@
               type="text"
               id="quote-sizes-input"
               name="selected_sizes"
-              placeholder="Selected pack sizes appear here..."
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-[#AB0716] focus:ring-2 focus:ring-[#AB0716]/15 focus:outline-none text-xs sm:text-sm font-mono text-[#0C0E12] transition"
             />
           </div>
@@ -74,12 +73,11 @@
           <!-- Row 1: Contact Name & Company/Factory Name -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Your Full Name *</label>
+              <label for="quote-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Your Full Name *</label>
               <input
                 type="text"
                 id="quote-name"
                 name="full_name"
-                placeholder="e.g., Tanvir Ahmed"
                 required
                 class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#AB0716] focus:bg-white focus:ring-2 focus:ring-[#AB0716]/15 focus:outline-none text-sm transition"
               />
@@ -87,12 +85,11 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Company / Factory Name *</label>
+              <label for="quote-company" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Company / Factory Name *</label>
               <input
                 type="text"
                 id="quote-company"
                 name="company_name"
-                placeholder="e.g., Apex Footwear Ltd."
                 required
                 class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#AB0716] focus:bg-white focus:ring-2 focus:ring-[#AB0716]/15 focus:outline-none text-sm transition"
               />
@@ -102,7 +99,7 @@
           <!-- Row 2: Phone & Work Email -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone / WhatsApp *</label>
+              <label for="quote-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone / WhatsApp *</label>
               <input
                 type="tel"
                 id="quote-phone"
@@ -114,12 +111,11 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Work Email *</label>
+              <label for="quote-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Work Email *</label>
               <input
                 type="email"
                 id="quote-email"
                 name="email"
-                placeholder="procurement@company.com"
                 required
                 class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#AB0716] focus:bg-white focus:ring-2 focus:ring-[#AB0716]/15 focus:outline-none text-sm transition"
               />
@@ -130,14 +126,13 @@
           <!-- Row 3: Estimated Quantity & Delivery District -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Estimated Order Volume *</label>
+              <label for="quote-volume" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Estimated Order Volume *</label>
               <select
                 id="quote-volume"
                 name="order_volume"
                 required
                 class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#AB0716] focus:bg-white focus:ring-2 focus:ring-[#AB0716]/15 focus:outline-none text-sm transition"
               >
-                <option value="">Select quantity range...</option>
                 <option value="Lab Sample / Trial Pack">Lab Sample / Trial Pack</option>
                 <option value="30 L – 150 L (1–10 Pails)">30 L – 150 L (1–10 Pails)</option>
                 <option value="150 L – 600 L (10–40 Pails)">150 L – 600 L (10–40 Pails)</option>
@@ -147,12 +142,11 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Delivery Location *</label>
+              <label for="quote-location" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Delivery Location *</label>
               <input
                 type="text"
                 id="quote-location"
                 name="delivery_location"
-                placeholder="e.g., Gazipur / Savar / Narayanganj"
                 required
                 class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#AB0716] focus:bg-white focus:ring-2 focus:ring-[#AB0716]/15 focus:outline-none text-sm transition"
               />
@@ -161,12 +155,11 @@
 
           <!-- Row 4: Technical / Substrate Requirements -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Substrates &amp; Application Notes *</label>
+            <label for="quote-message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Substrates &amp; Application Notes *</label>
             <textarea
               id="quote-message"
               name="message"
               rows="3"
-              placeholder="Specify substrates (e.g., EVA sole to leather, PU foam lamination), spray/brush line, or target delivery date..."
               required
               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#AB0716] focus:bg-white focus:ring-2 focus:ring-[#AB0716]/15 focus:outline-none resize-none text-sm transition"
             ></textarea>
@@ -206,6 +199,7 @@
         initialCountry: 'bd',
         showFlags: false,
         separateDialCode: true,
+        autoPlaceholder: 'off',
       });
     }
 
